@@ -1,0 +1,211 @@
+/* --- VARIABLES & RESET --- */
+:root {
+    --saf-green: #00A651;
+    --saf-black: #000000;
+    --saf-white: #ffffff;
+    --bg-light: #f4f6f8;
+    --text-dark: #333333;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+img { max-width: 100%; display: block; }
+
+/* --- NAVIGATION --- */
+nav {
+    background: var(--saf-white);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+    padding: 1.5rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+nav a {
+    font-weight: 600;
+    color: var(--saf-black);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+nav a:hover, nav a.active { color: var(--saf-green); }
+
+/* --- LAYOUT UTILS --- */
+.container { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; flex: 1; }
+.section-title { text-align: center; margin-bottom: 2.5rem; color: var(--saf-green); font-size: 2rem; }
+
+/* --- HERO SECTION --- */
+.hero {
+    background: linear-gradient(rgba(0,166,81,0.9), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 6rem 1rem;
+}
+.hero h1 { font-size: 3rem; margin-bottom: 1.5rem; line-height: 1.2; }
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 50px;
+    font-weight: 700;
+    background: white;
+    color: var(--saf-green);
+}
+.btn:hover { background: var(--saf-black); color: white; }
+.btn-outline { background: transparent; border: 2px solid white; color: white; }
+.btn-outline:hover { background: white; color: var(--saf-green); }
+
+/* --- CARDS GRID --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-5px); }
+.card-img { width: 100%; height: 220px; object-fit: cover; }
+.card-content { padding: 1.5rem; }
+.card h3 { color: var(--saf-green); margin-bottom: 0.5rem; }
+
+/* --- DETAILS & TYPOGRAPHY --- */
+.content-list { list-style: disc; padding-left: 1.5rem; margin: 1rem 0; color: var(--text-dark); }
+.content-list li { margin-bottom: 0.5rem; }
+.badge { 
+    display: inline-block; background: var(--bg-light); color: var(--saf-green); 
+    padding: 0.2rem 0.8rem; border-radius: 50px; font-size: 0.75rem; 
+    font-weight: 700; margin-bottom: 0.5rem; border: 1px solid var(--saf-green);
+}
+.meta { font-size: 0.8rem; color: #888; margin-bottom: 1rem; display: block; }
+.highlight-text { font-size: 1.1rem; color: var(--text-dark); margin-bottom: 1.5rem; line-height: 1.8; }
+
+/* --- STAFF LIST --- */
+.staff-item {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.staff-img { width: 200px; height: 280px; object-fit: cover; flex-shrink: 0; }
+.staff-details { padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+
+/* --- GALLERY MODAL --- */
+.gallery-grid img { cursor: pointer; transition: 0.3s; border-radius: 8px; }
+.gallery-grid img:hover { opacity: 0.8; }
+.modal {
+    display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+    width: 100%; height: 100%; background: rgba(0,0,0,0.9);
+    justify-content: center; align-items: center;
+}
+.modal img { max-width: 90%; max-height: 90%; border: 4px solid white; border-radius: 8px; }
+
+/* --- FOOTER --- */
+footer { background: var(--saf-black); color: white; text-align: center; padding: 2rem; margin-top: auto; }
+
+@media(max-width: 768px) {
+    .staff-item { flex-direction: column; }
+    .staff-img { width: 100%; height: 250px; }
+    nav ul { gap: 1rem; }
+}
+
+/* --- ADMIN SPECIFIC STYLES --- */
+.admin-header {
+    background: var(--saf-white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    text-align: center; /* Center logout button */
+}
+.admin-section {
+    background: var(--saf-white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+.admin-section h3 {
+    color: var(--saf-green);
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="file"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+}
+.admin-btn:hover {
+    background-color: #008c42; /* Darker green */
+}
+
+/* Styling for the lists of added items */
+.item-list {
+    margin-top: 1.5rem;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: var(--bg-light);
+    max-height: 300px; /* Limit height for scrollability */
+    overflow-y: auto;
+}
+.item-list > div { /* Individual item styling */
+    padding: 10px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+}
+.item-list > div:last-child {
+    border-bottom: none;
+}
+.item-list button {
+    background: none;
+    border: none;
+    color: var(--saf-red);
+    cursor: pointer;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+.item-list button:hover {
+    color: #cc0000;
+}
+}

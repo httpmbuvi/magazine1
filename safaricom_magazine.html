@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safaricom Sarit Centre Magazine (2025)</title>
+    <!-- Fonts: Google Fonts for Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --saf-green: #00A651; /* Official Safaricom Green */
+            --saf-black: #000000;
+            --saf-red: #E60000;   /* Accent Red */
+            --saf-white: #FFFFFF;
+            --bg-light: #F8F9FA;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background: var(--saf-white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand { font-size: 1.5rem; font-weight: 900; color: var(--saf-green); letter-spacing: -1px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { font-weight: 600; font-size: 0.9rem; text-transform: uppercase; color: var(--saf-black); }
+        .nav-links a:hover { color: var(--saf-green); }
+        .btn-vote { 
+            background: var(--saf-green); color: white !important; 
+            padding: 0.5rem 1.5rem; border-radius: 50px; 
+        }
+        .btn-vote:hover { background: var(--saf-black); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,166,81,0.3); }
+        .btn-outline {
+            background: transparent; border: 2px solid white; color: white !important; padding: 0.5rem 1.5rem; border-radius: 50px; margin-left: 1rem;
+        }
+        .btn-outline:hover { background: white; color: var(--saf-green) !important; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1571212515416-f635677d2062?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; text-transform: uppercase; line-height: 1.2; font-weight: 900; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 700px; font-weight: 300; }
+        .badge-year { 
+            background: var(--saf-green); color: white; padding: 0.5rem 1rem; 
+            border-radius: 4px; font-weight: bold; font-family: 'Montserrat';
+            margin-bottom: 1rem; display: inline-block;
+        }
+
+        /* --- SECTIONS COMMON --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem; }
+        .section-title { text-align: center; margin-bottom: 3rem; position: relative; }
+        .section-title h2 { font-size: 2.5rem; color: var(--saf-black); }
+        .section-title::after {
+            content: ''; width: 60px; height: 4px; background: var(--saf-green);
+            display: block; margin: 10px auto 0;
+        }
+
+        /* --- FEATURED SHOP --- */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .featured-content h3 { font-size: 2rem; color: var(--saf-green); margin-bottom: 1rem; }
+        .featured-content .location { font-weight: 600; color: var(--text-light); margin-bottom: 1.5rem; display: block; }
+        .featured-content p { line-height: 1.8; color: var(--text-dark); margin-bottom: 1.5rem; }
+        .featured-img { 
+            border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+            transform: rotate(2deg); transition: 0.3s;
+        }
+        .featured-img:hover { transform: rotate(0); }
+
+        /* --- SHOWCASE (SERVICES) --- */
+        .showcase-section { background: var(--saf-black); color: white; padding: 5rem 0; }
+        .showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; text-align: center; }
+        .showcase-icon { font-size: 3rem; color: var(--saf-green); margin-bottom: 1rem; display: block; }
+        .showcase-item h3 { color: white; margin-bottom: 0.5rem; font-size: 1.5rem; }
+        .showcase-item p { opacity: 0.7; font-size: 0.95rem; line-height: 1.6; }
+
+        /* --- TEAM SPOTLIGHT --- */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .team-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            text-align: center; box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        .team-card:hover { transform: translateY(-10px); }
+        .team-img { height: 250px; background: #eee; object-fit: cover; width: 100%; }
+        .team-info { padding: 1.5rem; }
+        .team-role { color: var(--saf-green); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; }
+        .team-name { font-size: 1.4rem; margin: 0.5rem 0; }
+        .team-quote { font-style: italic; color: var(--text-light); font-size: 0.9rem; }
+
+        /* --- STORIES --- */
+        .stories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .story-card {
+            background: white; border-radius: 12px; overflow: hidden;
+            box-shadow: var(--shadow); transition: 0.3s; display: flex; flex-direction: column;
+        }
+        .story-card:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .story-img { height: 200px; background: #ddd; object-fit: cover; }
+        .story-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .story-tag { 
+            background: var(--bg-light); color: var(--saf-black); 
+            padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; 
+            font-weight: bold; align-self: flex-start; margin-bottom: 10px;
+        }
+        .story-title { font-size: 1.25rem; margin-bottom: 0.8rem; }
+        .read-more { margin-top: auto; color: var(--saf-green); font-weight: 700; font-size: 0.9rem; }
+
+        /* --- VOTE --- */
+        .vote-section { background: var(--saf-green); color: white; text-align: center; padding: 4rem 1rem; }
+        .vote-btn {
+            background: white; color: var(--saf-green); padding: 1rem 3rem;
+            font-size: 1.2rem; font-weight: bold; border: none; border-radius: 50px;
+            cursor: pointer; margin-top: 2rem; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .vote-btn:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+        /* --- FOOTER --- */
+        footer { background: #111; color: white; padding: 3rem 1.5rem; text-align: center; }
+        .footer-brand { font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem; display: inline-block; }
+        .footer-text { opacity: 0.6; font-size: 0.9rem; margin-bottom: 2rem; }
+        .creator { color: var(--saf-green); font-weight: 600; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .featured-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .navbar { flex-direction: column; gap: 1rem; }
+        }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 1s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="navbar">
+        <div class="brand">SAFARICOM <span style="color:var(--saf-black)">SARIT</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="magazine.html">Magazine</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="staff.html">Staff</a>
+            <a href="contact.html" class="btn-vote">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="home" class="hero">
+        <span class="badge-year">SAFARICOM SARIT SHOP</span>
+        <h1 class="fade-in">Welcome to Safaricom Sarit <br>Connecting Nairobi to the Future</h1>
+        <p class="fade-in">Experience the Future at Safaricom Sarit Centre – Innovation, Connectivity, and Customer Excellence in One Place.</p>
+        <div class="fade-in" style="margin-top: 1rem;">
+            <a href="magazine.html" class="btn-vote">Explore Magazine</a>
+            <a href="#updates" class="btn-outline">Latest Updates</a>
+        </div>
+    </header>
+
+    <!-- Featured Stories -->
+    <section id="featured" class="container">
+        <div class="section-title">
+            <h2>Featured Highlights</h2>
+        </div>
+        <div class="featured-grid">
+            <div class="featured-img">
+                <!-- Placeholder Image -->
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sarit Centre Shop">
+            </div>
+            <div class="featured-content">
+                <h3>Sarit Centre: A Hub of Innovation</h3>
+                <span class="location">📍 Westlands, Nairobi</span>
+                <p>
+                    Step into a world where technology meets lifestyle. Our Sarit Centre branch is designed to offer an immersive experience, featuring the latest 5G demo zones, premium device counters, and a dedicated business solutions desk.
+                </p>
+                <p>
+                    From the moment you walk in, our team is ready to connect you to what matters most. Whether it's upgrading to the latest iPhone or sorting out your Home Fibre, we've got you covered.
+                </p>
+                <a href="about.html" style="color: var(--saf-green); font-weight: 700;">Read Our Story &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase / Services -->
+    <div class="showcase-section">
+        <div class="container" style="padding: 0;">
+            <div class="section-title">
+                <h2 style="color: white;">Our Services</h2>
+            </div>
+            <div class="showcase-grid">
+                <div class="showcase-item">
+                    <span class="showcase-icon">💳</span>
+                    <h3>M-PESA Services</h3>
+                    <p>Full agent services, reversals, statements, and business registration support right at the counter.</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-icon">📱</span>
+                    <h3>Devices & Accessories</h3>
+                    <p>Genuine phones, tablets, and smart home accessories with warranty and flexible payment plans.</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-icon">🎧</span>
+                    <h3>Customer Care</h3>
+                    <p>SIM replacements, data settings, and personalized advice from our expert "green army" staff.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Spotlight -->
+    <section id="team" class="container">
+        <div class="section-title">
+            <h2>Employee Spotlight</h2>
+        </div>
+        <div class="team-grid">
+            <!-- Member 1 -->
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="team-img" alt="Manager">
+                <div class="team-info">
+                    <div class="team-role">Shop Manager</div>
+                    <h3 class="team-name">Alice Mutua</h3>
+                    <p class="team-quote">"Driving excellence in every interaction at Sarit."</p>
+                </div>
+            </div>
+            <!-- Member 2 -->
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="team-img" alt="Sales Lead">
+                <div class="team-info">
+                    <div class="team-role">Supervisor</div>
+                    <h3 class="team-name">Brian Kipkorir</h3>
+                    <p class="team-quote">"Ensuring your 5G transition is smooth and fast."</p>
+                </div>
+            </div>
+            <!-- Member 3 -->
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="team-img" alt="Customer Care">
+                <div class="team-info">
+                    <div class="team-role">Customer Experience</div>
+                    <h3 class="team-name">Grace Njeri</h3>
+                    <p class="team-quote">"Your satisfaction is my priority."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Updates -->
+    <section id="updates" class="container" style="background: white;">
+        <div class="section-title">
+            <h2>Latest Updates & Offers</h2>
+        </div>
+        <div class="stories-grid">
+            <!-- Article 1 -->
+            <article class="story-card">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="story-img" alt="Handshake">
+                <div class="story-content">
+                    <span class="story-tag">Promotions</span>
+                    <h3 class="story-title">Sarit Exclusive: Device Financing</h3>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Get the latest Samsung S-Series with 0% interest monthly installments. Visit us today...</p>
+                    <a href="magazine.html" class="read-more">View Details &rarr;</a>
+                </div>
+            </article>
+            <!-- Article 2 -->
+            <article class="story-card">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="story-img" alt="Tech">
+                <div class="story-content">
+                    <span class="story-tag">Events</span>
+                    <h3 class="story-title">Gaming Tournament 2025</h3>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Join us next weekend for the ultimate mobile gaming showdown at the Sarit Atrium...</p>
+                    <a href="magazine.html" class="read-more">Read More &rarr;</a>
+                </div>
+            </article>
+            <!-- Article 3 -->
+            <article class="story-card">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="story-img" alt="Team">
+                <div class="story-content">
+                    <span class="story-tag">Community</span>
+                    <h3 class="story-title">Sarit Staff Charity Run</h3>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Our team participated in the Nairobi Marathon to support local education initiatives...</p>
+                    <a href="magazine.html" class="read-more">See Photos &rarr;</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Visit CTA -->
+    <section id="vote" class="vote-section">
+        <div class="container" style="padding: 1rem;">
+            <h2>Visit Us Today</h2>
+            <p style="max-width: 600px; margin: 1rem auto; opacity: 0.9;">
+                We are located on the Ground Floor, Sarit Centre, Westlands. Open daily from 8:00 AM to 8:00 PM.
+            </p>
+            <a href="contact.html" class="vote-btn" style="display:inline-block; text-decoration:none;">Get Directions</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">SAFARICOM SARIT</div>
+        <p class="footer-text">Connecting Nairobi to the Future.</p>
+        <p class="footer-text">
+            &copy; 2025 Safaricom PLC. All rights reserved.<br>
+            <small>Developed for <span class="creator">Sarit Shop Nairobi</span></small>
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple fade-in on scroll observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Apply to cards
+        document.querySelectorAll('.team-card, .story-card, .featured-content').forEach((el) => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

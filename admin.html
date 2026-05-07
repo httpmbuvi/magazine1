@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Safaricom Sarit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="magazine.html">Magazine</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html" class="active">Admin</a></li>
+        </ul>
+    </nav>
+
+    <!-- Login Panel -->
+    <div class="container" id="login-panel" style="max-width: 400px; margin: 5rem auto; text-align: center; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h2 style="color: var(--saf-green); margin-bottom: 1rem;">Admin Login</h2>
+        <form id="login-form">
+            <input type="password" id="admin-password" placeholder="Enter Password" style="width: 100%; padding: 10px; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px;" required>
+            <button type="submit" class="admin-btn" style="width: 100%;">Login</button>
+        </form>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div class="container" id="admin-dashboard" style="display: none;">
+        <div class="admin-header">
+            <h2>Admin Control Panel</h2>
+            <p>Manage website content. Changes are saved automatically.</p>
+            <button id="logout-btn" class="admin-btn" style="background-color: var(--saf-red); margin-top: 1rem; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
+        </div>
+
+        <!-- 1. Manage Staff -->
+        <div class="admin-section">
+            <h3>👤 Manage Staff</h3>
+            <form id="add-staff-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="staff-name" placeholder="e.g. Alice Mutua" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <input type="text" id="staff-role" placeholder="e.g. Branch Manager" required>
+                </div>
+                <div class="form-group">
+                    <label>Upload Photo</label>
+                    <input type="file" id="staff-img" accept="image/*" required>
+                </div>
+                <button type="submit" class="admin-btn">Add Staff</button>
+            </form>
+            <div class="item-list" id="admin-staff-list"></div>
+        </div>
+
+        <!-- 2. Manage Gallery -->
+        <div class="admin-section">
+            <h3>🖼️ Manage Gallery</h3>
+            <form id="add-gallery-form">
+                <div class="form-group">
+                    <label>Upload Image</label>
+                    <input type="file" id="gallery-img" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label>Caption</label>
+                    <input type="text" id="gallery-caption" placeholder="e.g. Customer Event" required>
+                </div>
+                <button type="submit" class="admin-btn">Add Image</button>
+            </form>
+            <div class="item-list" id="admin-gallery-list"></div>
+        </div>
+
+        <!-- 3. Manage Magazine -->
+        <div class="admin-section">
+            <h3>📰 Manage Magazine Posts</h3>
+            <form id="add-post-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="post-title" placeholder="e.g. New 5G Offers" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="post-desc" rows="3" placeholder="Short description..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload Image</label>
+                    <input type="file" id="post-img" accept="image/*" required>
+                </div>
+                <button type="submit" class="admin-btn">Publish Post</button>
+            </form>
+            <div class="item-list" id="admin-post-list"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Safaricom Sarit Centre Magazine. Admin Access Only.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
